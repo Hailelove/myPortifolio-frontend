@@ -99,7 +99,7 @@ const EXPERIENCE = [
   {
     role: "Full-Stack Software Developer ",
     company: "Farka Technology PLC",
-    time: "2026 — present",
+    time: "Jun 2026  — Dec 2026 ",
     icon: Briefcase,
     desc: "Developed and maintained web applications, enterprise management systems, and REST APIs. Collaborated with cross-functional teams to deliver high-quality software solutions.",
     skills: ["React", "Node.js", "Express", "Asp .NET", "PostgreSQL"],
