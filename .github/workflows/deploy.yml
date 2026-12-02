@@ -1,65 +1,44 @@
-
-name: Deploy Full-Stack Portfolio to cPanel
+name: DemePortfolio Frontend CI/CD
 
 on:
   push:
-    branches: ["main"]
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
 
 jobs:
   build-and-deploy:
-    name: Build and Deploy Portfolio
+    name: Build and Deploy Frontend
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
 
-      - name: Set up Node.js
+      - name: Setup Node.js 22
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: 22
+          cache: npm
 
-      # Build Frontend
-      - name: Install Frontend Dependencies
-        working-directory: Frontend
-        run: npm install
+      - name: Install Dependencies
+        run: npm ci
 
       - name: Build Frontend
-        working-directory: Frontend
         run: npm run build
         env:
           VITE_API_BASE_URL: https://demeportfolio-backend.neyasoft.com/api
 
-      # Deploy Frontend
       - name: Deploy Frontend to cPanel
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
         uses: SamKirkland/FTP-Deploy-Action@v4.4.0
         with:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftp
-          local-dir: ./Frontend/dist/
-          server-dir: ./public_html/demeportfolio/
-
-      # Deploy Backend Source
-      - name: Deploy Backend to cPanel
-        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftp
-          local-dir: ./Backend/
-          server-dir: ./demeportfolio-backend.neyasoft.com/
-          exclude: |
-            **/.git*
-            **/.git*/**
-            **/node_modules/**
-            **/.env
-            **/.env.*
-            **/tmp/**
-            **/uploads/**
-            **/logs/**
-            **/src/generated/**
-            **/dist/**
-            **/coverage/**
+          local-dir: ./dist/
+          server-dir: ./demeportfolio.neyasoft.com/
