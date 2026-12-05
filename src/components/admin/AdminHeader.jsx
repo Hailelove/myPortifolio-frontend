@@ -1,28 +1,3 @@
-// import { Menu } from "lucide-react";
-
-// export default function AdminHeader({ activeTab, onOpenSidebar }) {
-//   return (
-//     <header className="h-16 border-b border-border px-6 flex items-center justify-between bg-card/50 backdrop-blur sticky top-0 z-30">
-//       <div className="flex items-center gap-4">
-//         <button
-//           onClick={onOpenSidebar}
-//           className="md:hidden p-2 text-muted-foreground hover:text-foreground"
-//         >
-//           <Menu className="h-6 w-6" />
-//         </button>
-//         <h1 className="text-lg font-bold capitalize tracking-tight">
-//           {activeTab.replace("-", " ")} Management
-//         </h1>
-//       </div>
-//       <div className="flex items-center gap-3">
-//         <span className="h-2.5 w-2.5 rounded-full bg-emerald-500 animate-pulse" />
-//         <span className="text-xs font-medium text-muted-foreground">
-//           Connected as Admin
-//         </span>
-//       </div>
-//     </header>
-//   );
-// }
 import {
   Menu,
   LayoutDashboard,
